@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex-Vehicle Rental System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header>
+    <h1>Apex-Vehicle Rental System</h1>
+    <p id="logged-user-text" style="margin: 0 0 10px 0; font-size: 13px;"></p>
+    <nav>
+      <button onclick="showPage('home-page')">1. Home</button>
+      <button onclick="showPage('vehicles-page')">2. Vehicles</button>
+      <button onclick="showPage('booking-page')">3. Booking</button>
+      <button onclick="showPage('auth-page')">4. Login / Register</button>
+      <button onclick="showPage('mybookings-page')">5. My Bookings</button>
+      <button onclick="showPage('admin-page')">6. Admin Dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Message Box to show alerts cleanly -->
+    <div id="message-box"></div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: HOME PAGE                          -->
+    <!-- ========================================== -->
+    <section id="home-page" class="page-section" style="display: block;">
+      <div class="welcome-banner">
+        <h2>Welcome to Apex-Vehicle Rentals!</h2>
+        <p>Find and book affordable cars, SUVs, and bikes easily online.</p>
+        <button class="btn" style="background-color: white; color: #1e3a8a; font-weight: bold;" onclick="showPage('vehicles-page')">Browse All Vehicles</button>
+      </div>
+
+      <!-- Problem Statement Box -->
+      <div class="problem-box">
+        <h3>Problem Statement: Vehicle Rental System</h3>
+        <p>
+          Traditional vehicle rental shops rely on manual paperwork, making it hard for customers to check real-time vehicle availability or calculate rental costs quickly.
+          This <strong>Vehicle Rental System</strong> solves that problem by allowing customers to browse available vehicles, book rides online with automatic cost calculation, manage their bookings, and allowing admins to manage the vehicle fleet and customer reservations in one place.
+        </p>
+      </div>
+
+      <h3>Featured Vehicles</h3>
+      <div id="featured-vehicles-list" class="vehicle-container"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: VEHICLES PAGE                      -->
+    <!-- ========================================== -->
+    <section id="vehicles-page" class="page-section">
+      <h2>All Available Vehicles</h2>
+
+      <!-- Simple Search and Category Filter -->
+      <div class="box" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="flex: 2; min-width: 200px;">
+          <input type="text" id="search-box" placeholder="Search vehicle by name..." onkeyup="displayVehicles()">
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+          <select id="category-select" onchange="displayVehicles()">
+            <option value="All">All Categories</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Bike">Bike</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- List of Vehicles -->
+      <div id="all-vehicles-list" class="vehicle-container"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: BOOKING PAGE                       -->
+    <!-- ========================================== -->
+    <section id="booking-page" class="page-section">
+      <div class="box" style="max-width: 500px; margin: 0 auto;">
+        <h2>Book a Vehicle</h2>
+        <form onsubmit="createBooking(event)">
+          <label>Select Vehicle:</label>
+          <select id="booking-vehicle-select" onchange="calculatePrice()" required></select>
+
+          <label>Customer Name:</label>
+          <input type="text" id="customer-name" placeholder="Enter your full name" required>
+
+          <label>Pick-up Date:</label>
+          <input type="date" id="pickup-date" onchange="calculatePrice()" required>
+
+          <label>Return Date:</label>
+          <input type="date" id="return-date" onchange="calculatePrice()" required>
+
+          <p id="date-hint" style="font-size: 13px; color: #b91c1c; margin: 8px 0 0 0; display: none;">
+            Return date must be on or after pick-up date.
+          </p>
+
+          <p style="font-size: 18px; font-weight: bold; margin-top: 15px;">
+            Total Rental Cost: ₹<span id="total-cost">0</span>
+          </p>
+
+          <button type="submit" class="btn-green" style="width: 100%; margin-top: 10px;">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 4: LOGIN & REGISTRATION PAGE          -->
+    <!-- ========================================== -->
+    <section id="auth-page" class="page-section">
+      <h2>Account Login & Registration</h2>
+      <div class="auth-row">
+
+        <!-- Login Box -->
+        <div class="box auth-col">
+          <h3>Login</h3>
+          <form onsubmit="handleLogin(event)">
+            <label>Email Address:</label>
+            <input type="email" id="login-email" placeholder="user@example.com" required>
+
+            <label>Password:</label>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Login</button>
+          </form>
+          <hr style="margin: 15px 0;">
+          <p style="font-size: 13px; color: #555;">Quick Demo Login:</p>
+          <button class="btn-green" onclick="demoLogin('Customer')">Demo Customer Login</button>
+          <button class="btn" onclick="demoLogin('Admin')">Demo Admin Login</button>
+        </div>
+
+        <!-- Register Box -->
+        <div class="box auth-col">
+          <h3>Register New Account</h3>
+          <form onsubmit="handleRegister(event)">
+            <label>Full Name:</label>
+            <input type="text" id="reg-name" placeholder="Enter your name" required>
+
+            <label>Email Address:</label>
+            <input type="email" id="reg-email" placeholder="Enter your email" required>
+
+            <label>Password:</label>
+            <input type="password" id="reg-password" placeholder="Create password" required>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Register</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 5: MY BOOKINGS PAGE                   -->
+    <!-- ========================================== -->
+    <section id="mybookings-page" class="page-section">
+      <h2>My Bookings</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer Name</th>
+            <th>Vehicle</th>
+            <th>Dates</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="my-bookings-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 6: ADMIN DASHBOARD                    -->
+    <!-- ========================================== -->
+    <section id="admin-page" class="page-section">
+      <h2>Admin Dashboard</h2>
+
+      <!-- Simple Summary Numbers -->
+      <div class="summary-row">
+        <div class="summary-box">
+          <p>Total Vehicles</p>
+          <h2 id="admin-total-vehicles">0</h2>
+        </div>
+        <div class="summary-box">
+          <p>Total Bookings</p>
+          <h2 id="admin-total-bookings">0</h2>
+        </div>
+        <div class="summary-box">
+          <p>Total Revenue</p>
+          <h2 id="admin-total-revenue">₹0</h2>
+        </div>
+      </div>
+
+      <!-- Small Form to Add New Vehicle -->
+      <div class="box">
+        <h3>Add New Vehicle to Fleet</h3>
+        <form onsubmit="addNewVehicle(event)" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="flex: 2; min-width: 170px;">
+            <input type="text" id="new-vehicle-name" placeholder="Vehicle Name (e.g. Tata Nexon)" required>
+          </div>
+          <div style="flex: 1; min-width: 120px;">
+            <select id="new-vehicle-category">
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Bike">Bike</option>
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 120px;">
+            <input type="number" id="new-vehicle-price" placeholder="Price / day (Rs)" min="1" required>
+          </div>
+          <div style="flex: 2; min-width: 180px;">
+            <input type="url" id="new-vehicle-image" placeholder="Image URL (optional)">
+          </div>
+          <div>
+            <button type="submit" class="btn-green">Add Vehicle</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Table of All Vehicles -->
+      <h3>Manage All Vehicles</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vehicle Name</th>
+            <th>Category</th>
+            <th>Price / Day</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-vehicles-tbody"></tbody>
+      </table>
+
+      <!-- Table of All Bookings -->
+      <h3>All Customer Bookings</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Dates</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-bookings-tbody"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- BEGINNER-FRIENDLY JAVASCRIPT               -->
+  <!-- ========================================== -->
+   <script src="script.js" ></script>
+
+</body>
+</html>

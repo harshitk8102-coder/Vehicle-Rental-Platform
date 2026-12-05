@@ -1,0 +1,394 @@
+ body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f4f8;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Top Header and Navigation Bar */
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+
+    nav button {
+      background-color: #2f3542;
+      color: white;
+      border: 1px solid #93c5fd;
+      padding: 8px 14px;
+      margin: 3px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+      gap: 100px;
+      display: flex;
+    }
+
+    nav button:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    /* Hide all pages by default; only show the active one */
+    .page-section {
+      display: none;
+    }
+
+    /* Simple Notification Box (instead of browser alert) */
+    #message-box {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      display: none;
+      font-weight: bold;
+    }
+
+    /* Banner & Problem Statement Box on Home Page */
+    .welcome-banner {
+      background-color: #2563eb;
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .problem-box {
+      background-color: #ffffff;
+      border-left: 5px solid #2563eb;
+      border-top: 1px solid #cccccc;
+      border-right: 1px solid #cccccc;
+      border-bottom: 1px solid #cccccc;
+      padding: 15px 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    /* Vehicle Cards Layout */
+    .vehicle-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .vehicle-card {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      padding: 15px;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vehicle-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: #e2e8f0;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .vehicle-card h3 {
+      margin: 5px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .btn-red {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Forms and Inputs */
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #bbbbbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    /* Side-by-side boxes for Login & Register */
+    .auth-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .auth-col {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    /* Simple HTML Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #e2e8f0;
+    }
+
+    /* Summary Cards on Admin Dashboard */
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .summary-box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 15px;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    /* Responsive layout improvements */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    nav button {
+      margin: 0;
+    }
+
+    main {
+      width: 100%;
+    }
+
+    .vehicle-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      align-items: stretch;
+    }
+
+    .vehicle-card {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .vehicle-card .btn,
+    .vehicle-card .btn-red,
+    .vehicle-card .btn-green {
+      max-width: 100%;
+    }
+
+    .box,
+    .problem-box,
+    .welcome-banner,
+    .summary-box,
+    .vehicle-card {
+      overflow-wrap: anywhere;
+    }
+
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    input,
+    select,
+    button {
+      max-width: 100%;
+      font: inherit;
+    }
+
+    button {
+      min-height: 38px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 12px;
+      }
+
+      header h1 {
+        font-size: 21px;
+      }
+
+      nav {
+        align-items: stretch;
+      }
+
+      nav button {
+        flex: 1 1 calc(50% - 6px);
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      main {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .welcome-banner {
+        padding: 20px 16px;
+      }
+
+      .welcome-banner h2 {
+        font-size: 22px;
+      }
+
+      .box {
+        padding: 15px;
+      }
+
+      .auth-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .auth-col {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .summary-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .summary-box {
+        min-width: 0;
+      }
+
+      #vehicles-page .box {
+        display: block !important;
+      }
+
+      #vehicles-page .box > div {
+        width: 100%;
+        min-width: 0 !important;
+        margin-bottom: 10px;
+      }
+
+      #admin-page form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #admin-page form > div {
+        width: 100%;
+        min-width: 0 !important;
+      }
+
+      #admin-page form button {
+        width: 100%;
+      }
+
+      #booking-page .box {
+        max-width: 100% !important;
+      }
+
+      #booking-page .btn-green,
+      .auth-col .btn,
+      .auth-col .btn-green {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      main {
+        max-width: 100%;
+        padding: 0 20px;
+      }
+
+      .vehicle-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
